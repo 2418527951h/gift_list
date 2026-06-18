@@ -1,0 +1,9 @@
+<view class="container">
+  <view class="card center">
+    <view class="big-icon">🤝</view>
+    <view class="title">添加好友</view>
+    <view class="desc">通过后，你和对方可以互相查看心愿清单。可以随时解除关系。</view>
+    <button class="btn-primary action" bindtap="onAccept" loading="{{submitting}}" disabled="{{submitting}}">同意添加</button>
+    <button class="btn-ghost action" bindtap="onCancel">下次再说</button>
+  </view>
+</view>

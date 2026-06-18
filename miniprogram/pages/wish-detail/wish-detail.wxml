@@ -1,0 +1,40 @@
+<view class="container" wx:if="{{wish}}">
+  <view wx:if="{{wish.images && wish.images.length}}" class="gallery">
+    <image
+      wx:for="{{wish.images}}"
+      wx:key="*this"
+      src="{{item}}"
+      class="gallery-img"
+      mode="aspectFill"
+      data-url="{{item}}"
+      bindtap="onPreviewImage"
+    />
+  </view>
+
+  <view class="card">
+    <view class="title">{{wish.title}}</view>
+    <view class="price">{{priceText}}</view>
+    <view class="meta-row">
+      <text class="tag">{{categoryText}}</text>
+      <text class="tag">{{levelText}}</text>
+      <text wx:if="{{wish.status === 'purchased'}}" class="tag purchased">已购入</text>
+    </view>
+  </view>
+
+  <view wx:if="{{wish.sourceUrl}}" class="card row-between">
+    <view class="link-text">{{wish.sourceUrl}}</view>
+    <view class="copy-btn" bindtap="onCopyLink">复制</view>
+  </view>
+
+  <view wx:if="{{wish.description}}" class="card">
+    <view class="section-title">描述</view>
+    <view class="desc">{{wish.description}}</view>
+  </view>
+
+  <view wx:if="{{canEdit}}" class="actions">
+    <button class="btn-ghost" bindtap="onTogglePurchased">
+      {{wish.status === 'purchased' ? '取消购入标记' : '标记为已购入'}}
+    </button>
+    <button class="btn-primary" bindtap="onEdit">编辑</button>
+  </view>
+</view>

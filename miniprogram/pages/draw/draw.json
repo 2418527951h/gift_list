@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "抽签",
+  "usingComponents": {
+    "wish-card": "/components/wish-card/wish-card"
+  }
+}

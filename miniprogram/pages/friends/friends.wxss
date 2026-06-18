@@ -1,0 +1,86 @@
+.section-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.code-input-row {
+  gap: 16rpx;
+}
+
+.code-input {
+  flex: 1;
+  background: #f7f8fa;
+  padding: 16rpx 20rpx;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  letter-spacing: 4rpx;
+}
+
+.code-submit {
+  flex-shrink: 0;
+}
+
+.empty-text {
+  color: #999;
+  text-align: center;
+  padding: 40rpx 0;
+}
+
+.friend-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid #f5f5f5;
+}
+
+.friend-item:last-child {
+  border-bottom: none;
+}
+
+.avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  background: #eee;
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  font-size: 30rpx;
+  margin-bottom: 6rpx;
+}
+
+.actions {
+  display: flex;
+  gap: 12rpx;
+}
+
+.reject-btn,
+.accept-btn,
+.unbind {
+  font-size: 24rpx;
+  padding: 10rpx 24rpx;
+  border-radius: 24rpx;
+}
+
+.reject-btn {
+  color: #999;
+  background: #f5f5f5;
+}
+
+.accept-btn {
+  color: #fff;
+  background: #ff6b6b;
+}
+
+.unbind {
+  color: #999;
+  background: #f5f5f5;
+}

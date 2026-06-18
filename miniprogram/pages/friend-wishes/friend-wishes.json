@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "好友清单",
+  "usingComponents": {
+    "wish-card": "/components/wish-card/wish-card"
+  }
+}

@@ -1,0 +1,49 @@
+<view class="container">
+  <view class="card">
+    <view class="section-title">通过邀请码添加好友</view>
+    <view class="row code-input-row">
+      <input
+        class="code-input"
+        placeholder="输入对方 6 位邀请码"
+        maxlength="6"
+        value="{{inputCode}}"
+        bindinput="onCodeInput"
+      />
+      <button class="btn-primary code-submit" size="mini" bindtap="onSubmitCode">添加</button>
+    </view>
+  </view>
+
+  <view wx:if="{{pending.length > 0}}" class="card">
+    <view class="section-title">待处理请求 ({{pending.length}})</view>
+    <view wx:for="{{pending}}" wx:key="_id" class="friend-item">
+      <image class="avatar" src="{{item.avatar || '/images/default-avatar.png'}}" />
+      <view class="info">
+        <view class="name">{{item.nickname || '匿名用户'}}</view>
+        <view class="text-muted">想加你为好友</view>
+      </view>
+      <view class="actions">
+        <view class="reject-btn" data-id="{{item.relationId}}" bindtap="onReject">拒绝</view>
+        <view class="accept-btn" data-id="{{item.relationId}}" bindtap="onAccept">接受</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">我的好友 ({{friends.length}})</view>
+    <view wx:if="{{friends.length === 0}}" class="empty-text">还没有好友，去添加一个吧</view>
+    <view
+      wx:for="{{friends}}"
+      wx:key="_id"
+      class="friend-item"
+      data-friend="{{item}}"
+      bindtap="onViewWishes"
+    >
+      <image class="avatar" src="{{item.avatar || '/images/default-avatar.png'}}" />
+      <view class="info">
+        <view class="name">{{item.nickname || '匿名用户'}}</view>
+        <view class="text-muted">查看 TA 的清单 ›</view>
+      </view>
+      <view class="unbind" data-id="{{item.relationId}}" catchtap="onUnbind">解除</view>
+    </view>
+  </view>
+</view>

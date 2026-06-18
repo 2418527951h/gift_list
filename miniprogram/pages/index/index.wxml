@@ -1,0 +1,20 @@
+<view class="container">
+  <view wx:if="{{list.length === 0 && !loading}}" class="empty">
+    <view class="empty-icon">🎁</view>
+    <view class="empty-text">还没有心愿，添加第一个吧</view>
+    <button class="btn-primary" bindtap="onAdd">添加心愿</button>
+  </view>
+
+  <view wx:else>
+    <wish-card
+      wx:for="{{list}}"
+      wx:key="_id"
+      wish="{{item}}"
+      bind:tap="onCardTap"
+    />
+    <view wx:if="{{loading}}" class="loading">加载中...</view>
+    <view wx:elif="{{!hasMore && list.length > 0}}" class="loading">没有更多了</view>
+  </view>
+
+  <view class="fab" bindtap="onAdd">+</view>
+</view>

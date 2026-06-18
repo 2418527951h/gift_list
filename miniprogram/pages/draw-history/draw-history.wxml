@@ -1,0 +1,30 @@
+<view class="container">
+  <view wx:if="{{list.length === 0 && !loading}}" class="empty">
+    <view class="empty-icon">📜</view>
+    <view class="empty-text">还没有抽签记录</view>
+  </view>
+
+  <view wx:else>
+    <view
+      wx:for="{{list}}"
+      wx:key="_id"
+      class="card history-item"
+      data-wishid="{{item.wish._id}}"
+      bindtap="onTap"
+    >
+      <view class="row-between">
+        <text class="target">抽：{{item.targetName || '未知'}}</text>
+        <text class="time">{{item.createdText}}</text>
+      </view>
+      <view class="wish-row" wx:if="{{item.wish}}">
+        <image class="thumb" wx:if="{{item.wish.images && item.wish.images[0]}}" src="{{item.wish.images[0]}}" mode="aspectFill" />
+        <view wx:else class="thumb placeholder">?</view>
+        <view class="info">
+          <view class="title">{{item.wish.title}}</view>
+          <view class="text-primary">{{item.priceText}}</view>
+        </view>
+      </view>
+      <view wx:else class="text-muted">心愿已被删除</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,45 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/wish-edit/wish-edit",
+    "pages/wish-detail/wish-detail",
+    "pages/friends/friends",
+    "pages/friend-wishes/friend-wishes",
+    "pages/draw/draw",
+    "pages/draw-history/draw-history",
+    "pages/profile/profile",
+    "pages/bind/bind"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "心愿清单",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f7f8fa"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#ff6b6b",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "我的清单"
+      },
+      {
+        "pagePath": "pages/friends/friends",
+        "text": "好友"
+      },
+      {
+        "pagePath": "pages/draw/draw",
+        "text": "抽签"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

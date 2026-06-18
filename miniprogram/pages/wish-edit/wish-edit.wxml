@@ -1,0 +1,87 @@
+<view class="container">
+  <view class="card">
+    <view class="form-row">
+      <text class="label">标题<text class="required">*</text></text>
+      <input
+        class="input"
+        placeholder="例如：iPad Pro 11寸"
+        value="{{title}}"
+        data-field="title"
+        bindinput="onInput"
+      />
+    </view>
+
+    <view class="form-row">
+      <text class="label">价格（元）</text>
+      <input
+        class="input"
+        type="digit"
+        placeholder="选填，例如 6999"
+        value="{{priceYuan}}"
+        data-field="priceYuan"
+        bindinput="onInput"
+      />
+    </view>
+
+    <view class="form-row">
+      <text class="label">分类</text>
+      <picker class="picker" range="{{categories}}" range-key="label" value="{{categoryIndex}}" bindchange="onCategoryChange">
+        <view class="picker-value">{{categories[categoryIndex].label}} ›</view>
+      </picker>
+    </view>
+
+    <view class="form-row">
+      <text class="label">心愿等级</text>
+      <picker class="picker" range="{{levels}}" range-key="label" value="{{levelIndex}}" bindchange="onLevelChange">
+        <view class="picker-value">{{levels[levelIndex].label}} ›</view>
+      </picker>
+    </view>
+
+    <view class="form-row">
+      <text class="label">可见性</text>
+      <picker class="picker" range="{{visibilities}}" range-key="label" value="{{visibilityIndex}}" bindchange="onVisibilityChange">
+        <view class="picker-value">{{visibilities[visibilityIndex].label}} ›</view>
+      </picker>
+    </view>
+
+    <view class="form-row column">
+      <text class="label">商品链接（可选）</text>
+      <input
+        class="input full"
+        placeholder="粘贴淘宝/京东等商品链接"
+        value="{{sourceUrl}}"
+        data-field="sourceUrl"
+        bindinput="onInput"
+      />
+    </view>
+
+    <view class="form-row column">
+      <text class="label">备注 / 描述</text>
+      <textarea
+        class="textarea"
+        placeholder="例如颜色、尺寸、其他要求..."
+        value="{{description}}"
+        data-field="description"
+        bindinput="onInput"
+        auto-height
+      />
+    </view>
+
+    <view class="form-row column">
+      <text class="label">图片（最多 9 张）</text>
+      <view class="image-list">
+        <view wx:for="{{images}}" wx:key="*this" class="image-item">
+          <image class="thumb" src="{{item}}" mode="aspectFill" />
+          <view class="remove" data-index="{{index}}" catchtap="onRemoveImage">×</view>
+        </view>
+        <view wx:if="{{images.length < 9}}" class="image-add" bindtap="onChooseImage">+</view>
+      </view>
+    </view>
+  </view>
+
+  <button class="btn-primary submit" bindtap="onSubmit" loading="{{submitting}}" disabled="{{submitting}}">
+    {{isEdit ? '保存修改' : '保存'}}
+  </button>
+
+  <button wx:if="{{isEdit}}" class="btn-ghost danger" bindtap="onDelete">删除心愿</button>
+</view>

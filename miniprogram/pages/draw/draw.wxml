@@ -1,0 +1,56 @@
+<view class="container">
+  <view class="card">
+    <view class="form-row">
+      <text class="label">抽谁的</text>
+      <picker class="picker" range="{{targets}}" range-key="label" value="{{targetIndex}}" bindchange="onTargetChange">
+        <view class="picker-value">{{targets[targetIndex].label}} ›</view>
+      </picker>
+    </view>
+    <view class="form-row">
+      <text class="label">分类</text>
+      <picker class="picker" range="{{categories}}" range-key="label" value="{{categoryIndex}}" bindchange="onCategoryChange">
+        <view class="picker-value">{{categories[categoryIndex].label}} ›</view>
+      </picker>
+    </view>
+    <view class="form-row">
+      <text class="label">心愿等级</text>
+      <picker class="picker" range="{{levels}}" range-key="label" value="{{levelIndex}}" bindchange="onLevelChange">
+        <view class="picker-value">{{levels[levelIndex].label}} ›</view>
+      </picker>
+    </view>
+    <view class="form-row">
+      <text class="label">价格区间</text>
+      <picker class="picker" range="{{priceRanges}}" range-key="label" value="{{priceIndex}}" bindchange="onPriceChange">
+        <view class="picker-value">{{priceRanges[priceIndex].label}} ›</view>
+      </picker>
+    </view>
+    <view class="form-row">
+      <text class="label">排除已抽过的</text>
+      <switch checked="{{excludeDrawn}}" bindchange="onToggleExclude" color="#ff6b6b" />
+    </view>
+  </view>
+
+  <view class="draw-area">
+    <view wx:if="{{!result && !drawing}}" class="placeholder">
+      <view class="dice">🎲</view>
+      <view class="hint">点击下方按钮，从筛选结果中随机抽一个</view>
+    </view>
+
+    <view wx:if="{{drawing}}" class="placeholder">
+      <view class="dice spin">🎁</view>
+      <view class="hint">正在抽取...</view>
+    </view>
+
+    <view wx:if="{{result && !drawing}}" class="result-wrap">
+      <view class="result-title">抽中啦 🎉</view>
+      <wish-card wish="{{result}}" bind:tap="onResultTap" />
+      <view class="text-muted candidates">候选总数：{{candidatesCount}}</view>
+    </view>
+  </view>
+
+  <button class="btn-primary draw-btn" bindtap="onStartDraw" disabled="{{drawing}}" loading="{{drawing}}">
+    {{result ? '再抽一次' : '开始抽签'}}
+  </button>
+
+  <view class="history-link" bindtap="onGoHistory">查看抽签历史 ›</view>
+</view>
